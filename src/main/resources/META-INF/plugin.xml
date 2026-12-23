@@ -1,0 +1,33 @@
+<idea-plugin>
+    <id>dev.pluging.chinese-punctuation-converter</id>
+    <name>Chinese Punctuation Converter</name>
+    <vendor url="https://plugins.jetbrains.com/">pluging</vendor>
+    <depends>com.intellij.modules.platform</depends>
+
+    <description><![CDATA[
+        Converts configured Chinese punctuation to English punctuation while editing in IntelliJ IDEA and PyCharm.
+        Works in code, comments, and other editor text, including text committed by an input method.
+        Rules can be edited in Settings | Editor | Chinese Punctuation Converter.
+    ]]></description>
+
+    <idea-version since-build="233"/>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <editorFactoryListener implementation="dev.pluging.punctuation.PunctuationEditorFactoryListener"/>
+        <typedHandler implementation="dev.pluging.punctuation.PunctuationTypedHandler"/>
+        <applicationConfigurable
+                parentId="editor"
+                instance="dev.pluging.punctuation.PunctuationConfigurable"
+                id="dev.pluging.punctuation.settings"
+                displayName="Chinese Punctuation Converter"/>
+    </extensions>
+
+    <actions>
+        <action id="dev.pluging.punctuation.ToggleConversion"
+                class="dev.pluging.punctuation.ToggleConversionAction"
+                text="Toggle Chinese Punctuation Conversion"
+                description="Temporarily enable or disable Chinese punctuation conversion">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
