@@ -58,4 +58,4 @@ gradle buildPlugin
 
    本项目的 Gradle 发布配置从 `PUBLISH_TOKEN` 环境变量读取令牌，不会把令牌写进代码。
 
-更多说明见 [JetBrains 插件发布文档](https://plugins.jetbrains.com/docs/intellij/publishing-plugin.html) 和 [IntelliJ Platform Gradle Plugin 文档](https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin.html)。
+build中已经有zip和jar两种格式的打包，下载后直接在pycharm等中直接选择导入本地插件即可使用
